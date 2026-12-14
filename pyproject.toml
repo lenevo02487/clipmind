@@ -1,0 +1,32 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "clipmind"
+version = "0.10.0"
+description = "Opus Clip-style AI clipper that runs 100% locally — free, no API keys, no uploads. Finds viral moments, scores them, reframes to 9:16 with face tracking, burns animated word-by-word captions."
+readme = "README.md"
+requires-python = ">=3.9"
+license = { text = "MIT" }
+authors = [{ name = "Abhishek" }]
+keywords = ["ai-clipper", "opus-clip-alternative", "youtube-shorts", "reels",
+            "whisper", "ffmpeg", "vertical-video", "captions"]
+dependencies = [
+    "faster-whisper>=1.0",
+    "opencv-python-headless>=4.8,<5",
+    "numpy>=1.24",
+]
+
+[project.scripts]
+clipmind = "clipmind.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["clipmind*"]
+
+[tool.setuptools.package-data]
+clipmind = ["assets/*.xml", "assets/fonts/*.ttf", "assets/fonts/*.md",
+            "assets/models/*.onnx", "assets/models/*.md"]
+
+[project.optional-dependencies]
+localai = ["llama-cpp-python>=0.3"]

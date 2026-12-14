@@ -1,0 +1,17 @@
+.venv/
+__pycache__/
+*.pyc
+clips/
+*.mp4
+.pytest_cache/
+models/
+*.gguf
+demo-clips*/
+library/
+.tmp/
+rust/clipmind-core/target/
+
+# binary assets fetched on first run (see clipmind/fetch_assets.py)
+clipmind/assets/fonts/*.ttf
+clipmind/assets/models/*.onnx
+*.jpg
